@@ -75,7 +75,6 @@ const addNumber = (event) => {
   event.preventDefault();
   const input = document.querySelector('#user-input');
   const userNumber = input.value;
-  console.log("ballgame", isNaN(Number(userNumber)));
   if((userNumber.length < 1) || isNaN(Number(userNumber))) {
     input.value = '';
     return undefined;
@@ -83,7 +82,6 @@ const addNumber = (event) => {
 
   // Adjust state
   state.bank.push(userNumber);
-  console.log(state.bank);
 
   // clear the input box
   input.value = '';
@@ -97,7 +95,7 @@ const sortOne = (event) => {
     return undefined;
   }
   const theNum = state.bank.shift();
-  console.log(theNum);
+  // console.log(theNum);
 
   // Adjust state
   if(Math.abs(theNum) % 2 === 0) {
@@ -110,9 +108,9 @@ const sortOne = (event) => {
   renderSection('#bank-section', state.bank);
   renderSection('#evens-section', state.evens);
   renderSection('#odds-section', state.odds);
-  console.log('bank: ', state.bank);
-  console.log('evens: ', state.evens);
-  console.log('odds: ', state.odds);
+  // console.log('bank: ', state.bank);
+  // console.log('evens: ', state.evens);
+  // console.log('odds: ', state.odds);
 }
 
 const sortAll = (event) => {
